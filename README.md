@@ -13,15 +13,15 @@
 ## 🔬 Study Overview & Cohort Architecture
 
 This repository accompanies the manuscript:
-> **Cornejo Villanueva, V. G.** *et al.* (2026). *Multi-omics of HPV16/18-positive cervical cancer reveals subtype-specific driver dependencies and TMB-immune uncoupling.* Submitted to **International Journal of Cancer (IJC)**.
+> **Cornejo-Villanueva, V. G.** *et al.* (2026). *Multi-omics of HPV16/18-positive cervical cancer reveals subtype-specific 3q26 amplifications and KRAS mutations divergently drive metabolic reprogramming and immune evasion.* Submitted to **International Journal of Cancer (IJC)**.
 
 ### Analyzed Cohorts
-* **Discovery Cohort (`TCGA-CESC`, $N = 222$ primary treatment-naive HPV16/18+ tumors):**
-  * **Squamous Cell Carcinoma (`SCC`):** $n = 182$ (WES/RNA-seq), $n = 173$ (GISTIC2.0 SEG)
-  * **Adenomas and Adenocarcinomas (`AA`):** $n = 23$
-  * **Cystic, Mucinous, and Serous Neoplasms (`CMSN`):** $n = 17$
-* **External Validation Cohort (`MSK-IMPACT`, $N = 177$ cervical tumors):**
-  * Retrieved via cBioPortal (`cervix_msk_2023`) to validate subtype-associated driver mutation frequencies (*PIK3CA*, *KMT2D*, *KMT2C*, *KRAS*, *ERBB2*, and *TP53*).
+- **Discovery Cohort (`TCGA-CESC`, $N = 222$ primary treatment-naive HPV16/18+ tumors):**
+  - **Squamous Cell Carcinoma (`SCC`):** $n = 182$ (WES/RNA-seq), $n = 173$ (GISTIC2.0 SEG)
+  - **Adenomas and Adenocarcinomas (`AA`):** $n = 23$
+  - **Cystic, Mucinous, and Serous Neoplasms (`CMSN`):** $n = 17$
+- **External Validation Cohort (`MSK-IMPACT`, $N = 177$ cervical tumors):**
+  - Retrieved via cBioPortal (`cervix_msk_2023`) to validate subtype-associated driver mutation frequencies (*PIK3CA*, *KMT2D*, *KMT2C*, *KRAS*, *ERBB2*, and *TP53*).
 
 ---
 
@@ -72,18 +72,20 @@ flowchart TD
 
 ```text
 CerviOmics/
+├── CerviOmics_Master_Pipeline.Rmd                # One-click master R Markdown orchestrating Scripts 01–08
 ├── scripts/
-│   ├── 01_data_download_and_cohort_filtering.R   # GDC queries & HPV16/18+ clinical curation (n = 222)
-│   ├── 02_somatic_landscape_and_validation.R     # maftools dashboards, oncoplots, lollipops & MSK comparison
-│   ├── 03_survival_and_clinicopathological.R     # Kaplan-Meier OS & AJCC TNM stage stratification
+│   ├── 01_cohort_curation_and_clinical_table.R   # GDC queries & HPV16/18+ clinical curation (n = 222)
+│   ├── 02_somatic_mutation_profiling.R           # maftools dashboards, oncoplots, lollipops & MSK comparison
+│   ├── 03_survival_and_rnaseq_download.R         # Kaplan-Meier OS & STAR-Counts RNA-seq retrieval
 │   ├── 04_cnv_gistic2_and_ascat3_integration.R   # GISTIC2.0 focal peaks & ASCAT3 cis-dosage expression
 │   ├── 05_transcriptomics_deseq2_and_gsea.R      # DESeq2 lineage DEGs & MSigDB Hallmark GSEA
-│   ├── 06_immune_deconvolution_ssgsea.R          # GSVA ssGSEA TIME profiling & TMB-CD8 uncoupling
-│   └── 07_generate_publication_figures.R         # 600-DPI multi-panel figure assembly (Figures 1–5 & S1–S5)
+│   ├── 06_multiomic_integration_and_tme.R        # GSVA ssGSEA TIME profiling & multi-omic integration
+│   ├── 07_publication_figures_assembly.R         # Exploratory multi-panel summary figures
+│   └── 08_final_IJC_publication_figures.R        # Final 600-DPI IJC manuscript figures (Figures 1–5)
 ├── data/
-│   └── msk_validation/                           # MSK-IMPACT validation summary tables (cBioPortal)
+│   └── Table_S2_Validation_set.xlsx              # MSK-IMPACT validation summary tables (cBioPortal)
 ├── results/
-│   ├── figures/                                  # High-resolution vector/raster figures (600 DPI)
+│   ├── figures/final_IJC/                        # High-resolution vector/raster figures (600 DPI)
 │   └── tables/                                   # Formatted supplementary tables (Tables S1–S8)
 ├── LICENSE
 └── README.md
@@ -98,12 +100,12 @@ All analyses were executed on **`x86_64-unknown-linux-gnu`** (Ubuntu Linux) usin
 ### Core R / Bioconductor Packages
 | Analytical Domain | Packages |
 | :--- | :--- |
-| **Data Retrieval & Wrangling** | `TCGAbiolinks`, `SummarizedExperiment`, `tidyverse`, `readxl`, `openxlsx` |
+| **Data Retrieval & Wrangling** | `TCGAbiolinks`, `SummarizedExperiment`, `tidyverse`, `readxl`, `openxlsx`, `writexl` |
 | **Somatic Genomics & CNV** | `maftools`, `RColorBrewer` |
 | **Transcriptomics & Enrichment** | `DESeq2`, `clusterProfiler`, `msigdbr`, `org.Hs.eg.db`, `enrichplot` |
 | **Immunogenomics (TIME)** | `GSVA` (`ssGSEA` method) |
-| **Survival & Statistics** | `survival`, `survminer`, `rstatix`, `ggpubr` |
-| **Multi-Panel Visualization** | `ggplot2`, `pheatmap`, `ComplexHeatmap`, `patchwork`, `ggplotify`, `cowplot` |
+| **Survival & Statistics** | `survival`, `survminer`, `rstatix`, `ggpubr`, `broom` |
+| **Multi-Panel Visualization & Reporting** | `ggplot2`, `pheatmap`, `ComplexHeatmap`, `patchwork`, `ggplotify`, `cowplot`, `rmarkdown`, `knitr` |
 
 ### Quick Installation
 ```r
@@ -116,8 +118,9 @@ BiocManager::install(c(
 ), update = FALSE, ask = FALSE)
 
 install.packages(c(
-  "tidyverse", "msigdbr", "survival", "survminer", "rstatix",
-  "ggpubr", "pheatmap", "patchwork", "ggplotify", "cowplot", "openxlsx", "readxl"
+  "tidyverse", "msigdbr", "survival", "survminer", "rstatix", "broom",
+  "ggpubr", "pheatmap", "patchwork", "ggplotify", "cowplot",
+  "openxlsx", "writexl", "readxl", "rmarkdown", "knitr"
 ))
 ```
 
@@ -130,7 +133,21 @@ install.packages(c(
    git clone [https://github.com/Elcornevic/CerviOmics.git](https://github.com/Elcornevic/CerviOmics.git)
    cd CerviOmics
    ```
-2. **Run the pipeline sequentially** from `scripts/01_data_download_and_cohort_filtering.R` through `scripts/07_generate_publication_figures.R` in R (`>= 4.4.0`). Raw GDC/TCGA datasets are queried and cached automatically via `TCGAbiolinks`.
+
+2. **Automated End-to-End Execution via Master R Markdown (`CerviOmics_Master_Pipeline.Rmd`):**
+   * **In RStudio:** Open `CerviOmics_Master_Pipeline.Rmd` and click **Knit** (or **Knit with Parameters** to toggle `force_rerun: true` for a full rebuild from raw GDC data).
+   * **From the R console or terminal:**
+     ```bash
+     # Standard execution (reuses cached .RData checkpoints if present, otherwise runs all steps)
+     Rscript -e 'rmarkdown::render("CerviOmics_Master_Pipeline.Rmd")'
+
+     # Force a complete clean rebuild from scratch across all 8 modules
+     Rscript -e 'rmarkdown::render("CerviOmics_Master_Pipeline.Rmd", params = list(force_rerun = TRUE, skip_script_07 = FALSE))'
+     ```
+   * Knitting `CerviOmics_Master_Pipeline.Rmd` automatically runs `scripts/01` through `scripts/08` inside isolated child environments, exports all supplementary tables and 600-DPI figures (`results/figures/final_IJC/`), and compiles a self-contained HTML execution and visual audit report (`CerviOmics_Master_Pipeline.html`).
+
+3. **Modular Execution (Optional):**
+   Individual modules in `scripts/01` through `scripts/08` can also be sourced sequentially in R (`>= 4.4.0`). Raw GDC/TCGA datasets are queried and cached automatically via `TCGAbiolinks`.
 
 ---
 
