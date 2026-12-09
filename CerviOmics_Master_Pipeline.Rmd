@@ -87,7 +87,7 @@ This master R Markdown workflow orchestrates the complete tri-omic characterizat
 ```{r step-01}
 run_pipeline_step(
   step_id         = "01_Cohort_Curation",
-  script_path     = "scripts/01_cohort_curation_and_clinical_table.R",
+  script_path     = "scripts/01_data_download_and_cohort_filtering",
   checkpoint_path = "data/processed/01_cohort_data.RData"
 )
 ```
@@ -97,7 +97,7 @@ run_pipeline_step(
 ```{r step-02}
 run_pipeline_step(
   step_id         = "02_Somatic_Profiling",
-  script_path     = "scripts/02_somatic_mutation_profiling.R",
+  script_path     = "scripts/02_somatic_landscape_and_validation.R",
   checkpoint_path = "data/processed/02_somatic_objects.RData"
 )
 ```
@@ -111,7 +111,7 @@ run_pipeline_step(
 ```{r step-03}
 run_pipeline_step(
   step_id         = "03_Survival_RNAseq",
-  script_path     = "scripts/03_survival_and_rnaseq_download.R",
+  script_path     = "scripts/03_survival_and_clinicopathological.R",
   checkpoint_path = "data/processed/03_survival_and_rnaseq.RData"
 )
 ```
