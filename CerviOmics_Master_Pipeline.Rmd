@@ -1,0 +1,218 @@
+---
+title: "CerviOmics: Integrative Multi-Omic Pipeline for HPV16/18-Positive Cervical Cancer"
+subtitle: "Automated End-to-End Execution of Analytical Modules 01–08"
+author: "Victor Guillermo Cornejo Villanueva"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: true
+    theme: flatly
+    highlight: tango
+    df_print: paged
+params:
+  force_rerun: false
+  skip_script_07: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo      = TRUE,
+  message   = TRUE,
+  warning   = FALSE,
+  fig.align = "center"
+)
+
+# Ensure project root is used consistently across all chunks
+knitr::opts_knit$set(root.dir = getwd())
+
+dir.create("data/processed",            recursive = TRUE, showWarnings = FALSE)
+dir.create("results/figures/final_IJC", recursive = TRUE, showWarnings = FALSE)
+dir.create("results/tables/final_IJC",  recursive = TRUE, showWarnings = FALSE)
+
+# Execution audit log across modules 01-08
+pipeline_log <- data.frame(
+  Step      = character(),
+  Script    = character(),
+  Status    = character(),
+  Elapsed_s = numeric(),
+  stringsAsFactors = FALSE
+)
+
+# Runs each R script in an isolated child environment (preventing namespace
+# masking across scripts) and skips heavy GDC downloads when checkpoints exist
+# unless params$force_rerun == TRUE.
+run_pipeline_step <- function(step_id, script_path, checkpoint_path = NULL) {
+  if (!file.exists(script_path)) {
+    stop(sprintf("[%s] Script not found: %s", step_id, script_path))
+  }
+
+  if (!is.null(checkpoint_path) && file.exists(checkpoint_path) && !isTRUE(params$force_rerun)) {
+    message(sprintf("[%s] Checkpoint '%s' found -> skipping re-execution (set force_rerun: true to rebuild).",
+                    step_id, checkpoint_path))
+    pipeline_log <<- rbind(pipeline_log, data.frame(
+      Step = step_id, Script = script_path, Status = "Cached (Checkpoint)", Elapsed_s = 0
+    ))
+    return(invisible(NULL))
+  }
+
+  message(sprintf("\n==================== RUNNING %s: %s ====================", step_id, script_path))
+  t0 <- proc.time()
+  step_env <- new.env(parent = globalenv())
+  sys.source(script_path, envir = step_env, chdir = FALSE)
+  elapsed <- round((proc.time() - t0)[["elapsed"]], 2)
+
+  pipeline_log <<- rbind(pipeline_log, data.frame(
+    Step = step_id, Script = script_path, Status = "Executed", Elapsed_s = elapsed
+  ))
+  message(sprintf("==================== COMPLETED %s in %.2f s ====================\n", step_id, elapsed))
+}
+```
+
+# Pipeline Overview
+
+This master R Markdown workflow orchestrates the complete tri-omic characterization of **HPV16/18-positive primary cervical cancers ($N = 222$)** from **TCGA-CESC**—stratified into **Squamous Cell Carcinoma (`SCC`, $n = 182$)**, **Adenomas and Adenocarcinomas (`AA`, $n = 23$)**, and **Cystic, Mucinous, and Serous Neoplasms (`CMSN`, $n = 17$)**—alongside external genomic validation in **MSK-IMPACT ($N = 177$)**.
+
+* **Execution Mode (`params$force_rerun`):** Set to `false` by default so existing `.RData` checkpoints (`data/processed/01`–`06`) are reused without re-downloading GDC archives; switch to `true` in the YAML header for a full clean run from scratch.
+* **Isolated Environments:** Each script runs via `sys.source(..., envir = new.env())` so package namespace conflicts (e.g., `plyr` vs. `dplyr`) never propagate between modules.
+
+---
+
+# Stage 1: Cohort Curation & Somatic Mutation Profiling (Scripts 01–02)
+
+## Script 01 — Clinical & HPV16/18 Cohort Curation
+
+```{r step-01}
+run_pipeline_step(
+  step_id         = "01_Cohort_Curation",
+  script_path     = "scripts/01_cohort_curation_and_clinical_table.R",
+  checkpoint_path = "data/processed/01_cohort_data.RData"
+)
+```
+
+## Script 02 — Somatic Variants, Lollipop Hotspots & Interactions
+
+```{r step-02}
+run_pipeline_step(
+  step_id         = "02_Somatic_Profiling",
+  script_path     = "scripts/02_somatic_mutation_profiling.R",
+  checkpoint_path = "data/processed/02_somatic_objects.RData"
+)
+```
+
+---
+
+# Stage 2: Survival Stratification & Copy-Number Integration (Scripts 03–04)
+
+## Script 03 — TMB Survival Modeling & RNA-seq STAR-Counts Retrieval
+
+```{r step-03}
+run_pipeline_step(
+  step_id         = "03_Survival_RNAseq",
+  script_path     = "scripts/03_survival_and_rnaseq_download.R",
+  checkpoint_path = "data/processed/03_survival_and_rnaseq.RData"
+)
+```
+
+## Script 04 — GISTIC2.0 Focal Peaks & ASCAT3 Cis-Dosage Regulation
+
+```{r step-04}
+run_pipeline_step(
+  step_id         = "04_CNV_GISTIC_ASCAT3",
+  script_path     = "scripts/04_cnv_gistic2_and_ascat3_integration.R",
+  checkpoint_path = "data/processed/04_cnv_objects.RData"
+)
+```
+
+---
+
+# Stage 3: Transcriptomics, TME Deconvolution & Multi-Omics (Scripts 05–06)
+
+## Script 05 — DESeq2 Differential Expression & MSigDB Hallmark GSEA
+
+```{r step-05}
+run_pipeline_step(
+  step_id         = "05_Transcriptomics_GSEA",
+  script_path     = "scripts/05_transcriptomics_deseq2_and_gsea.R",
+  checkpoint_path = "data/processed/05_transcriptomics_objects.RData"
+)
+```
+
+## Script 06 — ssGSEA Immune Deconvolution & Multi-Omic Master Integration
+
+```{r step-06}
+run_pipeline_step(
+  step_id         = "06_MultiOmic_TME",
+  script_path     = "scripts/06_multiomic_integration_and_tme.R",
+  checkpoint_path = "data/processed/06_multiomic_objects.RData"
+)
+```
+
+---
+
+# Stage 4: Publication Figure Assembly (Scripts 07–08)
+
+## Script 07 — Exploratory Multi-Panel Summary Figures (Optional)
+
+```{r step-07}
+if (!isTRUE(params$skip_script_07)) {
+  run_pipeline_step(
+    step_id         = "07_Exploratory_Figures",
+    script_path     = "scripts/07_publication_figures_assembly.R",
+    checkpoint_path = NULL
+  )
+} else {
+  message("[07_Exploratory_Figures] Skipped (skip_script_07: true). Proceeding directly to final 600-DPI IJC figures.")
+  pipeline_log <- rbind(pipeline_log, data.frame(
+    Step      = "07_Exploratory_Figures",
+    Script    = "scripts/07_publication_figures_assembly.R",
+    Status    = "Skipped (Optional)",
+    Elapsed_s = 0
+  ))
+}
+```
+
+## Script 08 — Final 600-DPI Manuscript Figures (`Figure 1` – `Figure 5`)
+
+```{r step-08}
+run_pipeline_step(
+  step_id         = "08_Final_IJC_Figures",
+  script_path     = "scripts/08_final_IJC_publication_figures.R",
+  checkpoint_path = NULL
+)
+```
+
+---
+
+# Execution Summary & Rendered Manuscript Figures
+
+## Pipeline Runtime & Checkpoint Audit
+
+```{r audit-table}
+knitr::kable(pipeline_log, caption = "Table 1. Execution status and runtime across CerviOmics modules 01–08.")
+```
+
+## Final 600-DPI Figures (`results/figures/final_IJC/`)
+
+```{r display-figures, out.width="100%", fig.cap=c("Figure 1. Study workflow, subtype somatic landscape, and MSK-IMPACT validation.", "Figure 2. Top-50 variable genes heatmap and MSigDB Hallmark GSEA lollipop plots.", "Figure 3. Cis- and trans-regulation of PIK3CA, ERBB2, and LDHA across subtypes.", "Figure 4. KMT2C-driven hypermutation, TMB-CD8 uncoupling, and TIME deconvolution.", "Figure 5. Integrative tri-omic landscape and actionable therapeutic stratification.")}
+final_figs <- c(
+  "results/figures/final_IJC/Figure_1_Complete_Landscape.png",
+  "results/figures/final_IJC/Figure_2_Transcriptomics_GSEA_v2.png",
+  "results/figures/final_IJC/Figure_3_MultiOmic_CisRegulation_v2.png",
+  "results/figures/final_IJC/Figure_4_TIME_Immunogenomics_v2.png",
+  "results/figures/final_IJC/Figure_5_Integrative_Therapeutic_Map.png"
+)
+
+existing_figs <- final_figs[file.exists(final_figs)]
+if (length(existing_figs) > 0) {
+  knitr::include_graphics(existing_figs)
+}
+```
+
+# Session Information
+
+```{r session-info}
+sessionInfo()
+```
