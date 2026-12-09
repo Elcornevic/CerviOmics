@@ -1,0 +1,12 @@
+pos,conv,count,Variant_Classification
+421,D421N,1,Missense_Mutation
+3634,Q3634*,1,Nonsense_Mutation
+4885,M4885I,1,Missense_Mutation
+5028,E5028K,1,Missense_Mutation
+6563,A6563T,1,Missense_Mutation
+13098,D13098H,1,Missense_Mutation
+13367,E13367*,1,Nonsense_Mutation
+26940,E26940Q,1,Missense_Mutation
+28710,D28710H,1,Missense_Mutation
+30263,R30263K,1,Missense_Mutation
+34264,D34264N,1,Missense_Mutation

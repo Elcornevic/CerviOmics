@@ -1,0 +1,6 @@
+pos,conv,count,Variant_Classification
+27,P27Lfs*17,1,Frame_Shift_Del
+164,K164E,1,Missense_Mutation
+278,P278S,1,Missense_Mutation
+285,E285K,1,Missense_Mutation
+331,Q331*,1,Nonsense_Mutation

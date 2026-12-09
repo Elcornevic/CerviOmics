@@ -1,0 +1,5 @@
+pos,conv,count,Variant_Classification
+1336,T1336A,1,Missense_Mutation
+1497,K1497N,1,Missense_Mutation
+2389,R2389K,1,Missense_Mutation
+3061,D3061N,1,Missense_Mutation

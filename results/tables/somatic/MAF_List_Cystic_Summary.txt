@@ -1,0 +1,16 @@
+An object of class  MAF 
+                        ID summary   Mean Median
+                    <char>  <char>  <num>  <num>
+ 1:             NCBI_Build  GRCh38     NA     NA
+ 2:                 Center   WUGSC     NA     NA
+ 3:                Samples      17     NA     NA
+ 4:                 nGenes    1116     NA     NA
+ 5:        Frame_Shift_Del      28  1.647      1
+ 6:        Frame_Shift_Ins       9  0.529      0
+ 7:           In_Frame_Del       6  0.353      0
+ 8:      Missense_Mutation    1057 62.176     63
+ 9:      Nonsense_Mutation     107  6.294      7
+10:       Nonstop_Mutation       1  0.059      0
+11:            Splice_Site      24  1.412      2
+12: Translation_Start_Site       2  0.118      0
+13:                  total    1234 72.588     72

@@ -1,0 +1,8 @@
+pos,conv,count,Variant_Classification
+106,G106R,1,Missense_Mutation
+118,G118D,1,Missense_Mutation
+418,E418K,1,Missense_Mutation
+453,E453Q,1,Missense_Mutation
+542,E542K,1,Missense_Mutation
+545,E545K,3,Missense_Mutation
+992,R992P,1,Missense_Mutation
