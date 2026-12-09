@@ -64,3 +64,80 @@ flowchart TD
         GISTIC --> P2
         FILT --> P2
     end
+```
+
+---
+
+## 📂 Repository Structure
+
+```text
+CerviOmics/
+├── scripts/
+│   ├── 01_data_download_and_cohort_filtering.R   # GDC queries & HPV16/18+ clinical curation (n = 222)
+│   ├── 02_somatic_landscape_and_validation.R     # maftools dashboards, oncoplots, lollipops & MSK comparison
+│   ├── 03_survival_and_clinicopathological.R     # Kaplan-Meier OS & AJCC TNM stage stratification
+│   ├── 04_cnv_gistic2_and_ascat3_integration.R   # GISTIC2.0 focal peaks & ASCAT3 cis-dosage expression
+│   ├── 05_transcriptomics_deseq2_and_gsea.R      # DESeq2 lineage DEGs & MSigDB Hallmark GSEA
+│   ├── 06_immune_deconvolution_ssgsea.R          # GSVA ssGSEA TIME profiling & TMB-CD8 uncoupling
+│   └── 07_generate_publication_figures.R         # 600-DPI multi-panel figure assembly (Figures 1–5 & S1–S5)
+├── data/
+│   └── msk_validation/                           # MSK-IMPACT validation summary tables (cBioPortal)
+├── results/
+│   ├── figures/                                  # High-resolution vector/raster figures (600 DPI)
+│   └── tables/                                   # Formatted supplementary tables (Tables S1–S8)
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 💻 Computational Environment & Dependencies
+
+All analyses were executed on **`x86_64-unknown-linux-gnu`** (Ubuntu Linux) using **`R version 4.4.0`**.
+
+### Core R / Bioconductor Packages
+| Analytical Domain | Packages |
+| :--- | :--- |
+| **Data Retrieval & Wrangling** | `TCGAbiolinks`, `SummarizedExperiment`, `tidyverse`, `readxl`, `openxlsx` |
+| **Somatic Genomics & CNV** | `maftools`, `RColorBrewer` |
+| **Transcriptomics & Enrichment** | `DESeq2`, `clusterProfiler`, `msigdbr`, `org.Hs.eg.db`, `enrichplot` |
+| **Immunogenomics (TIME)** | `GSVA` (`ssGSEA` method) |
+| **Survival & Statistics** | `survival`, `survminer`, `rstatix`, `ggpubr` |
+| **Multi-Panel Visualization** | `ggplot2`, `pheatmap`, `ComplexHeatmap`, `patchwork`, `ggplotify`, `cowplot` |
+
+### Quick Installation
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE))
+  install.packages("BiocManager")
+
+BiocManager::install(c(
+  "TCGAbiolinks", "maftools", "DESeq2", "clusterProfiler",
+  "org.Hs.eg.db", "enrichplot", "GSVA", "ComplexHeatmap", "SummarizedExperiment"
+), update = FALSE, ask = FALSE)
+
+install.packages(c(
+  "tidyverse", "msigdbr", "survival", "survminer", "rstatix",
+  "ggpubr", "pheatmap", "patchwork", "ggplotify", "cowplot", "openxlsx", "readxl"
+))
+```
+
+---
+
+## 🚀 Usage
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Elcornevic/CerviOmics.git](https://github.com/Elcornevic/CerviOmics.git)
+   cd CerviOmics
+   ```
+2. **Run the pipeline sequentially** from `scripts/01_data_download_and_cohort_filtering.R` through `scripts/07_generate_publication_figures.R` in R (`>= 4.4.0`). Raw GDC/TCGA datasets are queried and cached automatically via `TCGAbiolinks`.
+
+---
+
+## 📬 Contact & Citation
+
+**Victor Guillermo Cornejo Villanueva**  
+*MSc(c) in Bioinformatics — Uppsala University / Helmholtz Centre for Infection Research (HZI)*  
+*Bioinformatics Area Lead — Laboratorio de Fisiología Molecular (UNTRM)*  
+
+If you use these scripts or workflows in your research, please cite this repository and the associated manuscript.
