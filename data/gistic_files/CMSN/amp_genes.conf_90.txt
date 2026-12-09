@@ -1,0 +1,224 @@
+cytoband	17q12	3q26.32	19q12	14q13.1	7p15.3	11q22.2	
+q value	1.587e-05	0.0025497	0.0074997	0.083825	0.13138	0.24102	
+residual q value	1.587e-05	0.0025497	0.0074997	0.083825	0.13138	0.24102	
+wide peak boundaries	chr17:37796858-37922477	chr3:162146199-196982695	chr19:29275721-31662183	chr14:34602169-35005051	chr7:21871487-26814430	chr11:101341899-103613501	
+genes in wide peak	ERBB2	hsa-mir-570	CCNE1	EAPP	hsa-mir-148a	BIRC2	
+	GRB7	hsa-mir-3137	UQCRFS1	SPTSSA	CLK2P	BIRC3	
+	PNMT	hsa-mir-944	URI1		DFNA5	MMP1	
+	TCAP	hsa-mir-28	ZNF536		HNRNPA2B1	MMP3	
+	STARD3	hsa-mir-1248	POP4		IL6	MMP7	
+	IKZF3	hsa-mir-1224	PLEKHF1		NPY	MMP8	
+	MIEN1	hsa-mir-569	C19orf12		DNAH11	MMP10	
+	PGAP3	hsa-mir-551b	DKFZp566F0947		SKAP2	MMP12	
+	MIR4728	hsa-mir-720	LOC148145		NFE2L3	MMP13	
+		hsa-mir-1263	LOC284395		RAPGEF5	TRPC6	
+		ACTL6A	VSTM2B		KIAA0087	MMP20	
+		AHSG	LOC100505835		GPNMB	YAP1	
+		APOD			IGF2BP3	KIAA1377	
+		BCHE			NUPL2	MMP27	
+		BCL6			CBX3	DYNC2H1	
+		AP2M1			OSBPL3	DCUN1D5	
+		CLCN2			SNX10	C11orf70	
+		CPN2			TRA2A	TMEM123	
+		CRYGS			MPP6	ANGPTL5	
+		DGKG			CYCS	LOC100288077	
+		DLG1			TOMM7	MIR3920	
+		DVL3			CDCA7L		
+		ECT2			KLHL7		
+		EHHADH			STK31		
+		EIF4A2			NPVF		
+		EIF4G1			FAM126A		
+		EPHB3			CCDC126		
+		ETV5			C7orf30		
+		MECOM			C7orf31		
+		FGF12			STEAP1B		
+		GHSR			RPS2P32		
+		GP5			C7orf71		
+		HRG			C7orf46		
+		HES1			MIR148A		
+		IL1RAP			LOC441204		
+		KNG1			SNORD93		
+		LPP			LOC100506178		
+		MFI2			KLHL7-AS1		
+		MUC4					
+		NDUFB5					
+		OPA1					
+		CLDN11					
+		PAK2					
+		PCYT1A					
+		SERPINI1					
+		SERPINI2					
+		PIK3CA					
+		PLD1					
+		POLR2H					
+		PPP1R2					
+		PRKCI					
+		MASP1					
+		PSMD2					
+		RFC4					
+		SNORA63					
+		TRA2B					
+		SI					
+		ST6GAL1					
+		SKIL					
+		SLC2A2					
+		SOX2					
+		SST					
+		TERC					
+		TFRC					
+		THPO					
+		SEC62					
+		FXR1					
+		TP63					
+		CHRD					
+		TNFSF10					
+		EIF2B5					
+		USP13					
+		CLDN1					
+		MAP3K13					
+		ADIPOQ					
+		ECE2					
+		ABCC5					
+		TNK2					
+		ALG3					
+		KCNMB2					
+		IGF2BP2					
+		CLDN16					
+		PDCD10					
+		SLITRK3					
+		NLGN1					
+		NCBP2					
+		TNIK					
+		MCF2L2					
+		ATP11B					
+		VPS8					
+		ACAP2					
+		UBXN7					
+		GPR160					
+		FETUB					
+		LAMP3					
+		KCNMB3					
+		GOLIM4					
+		ZNF639					
+		PEX5L					
+		DNAJB11					
+		DCUN1D1					
+		KLHL24					
+		PIGX					
+		TBCCD1					
+		LEPREL1					
+		ABCF3					
+		LSG1					
+		PARL					
+		MFN1					
+		YEATS2					
+		MYNN					
+		EIF5A2					
+		MCCC1					
+		HRASLS					
+		MRPL47					
+		NCEH1					
+		SLC7A14					
+		SENP2					
+		GNB4					
+		RTP4					
+		MAGEF1					
+		ZMAT3					
+		FNDC3B					
+		ATP13A3					
+		TBL1XR1					
+		ZBBX					
+		LRRC31					
+		MAP6D1					
+		PHC3					
+		PIGZ					
+		SPATA16					
+		B3GNT5					
+		ATP13A4					
+		ARPM1					
+		MGC2889					
+		CEP19					
+		KLHL6					
+		VWA5B2					
+		TMEM41A					
+		TMEM44					
+		EGFEM1P					
+		CAMK2N2					
+		TM4SF19					
+		RPL39L					
+		DNAJC19					
+		FAM131A					
+		ZDHHC19					
+		LRRC15					
+		FAM43A					
+		TMEM207					
+		RTP1					
+		TTC14					
+		WDR49					
+		LRRC34					
+		MB21D2					
+		XXYLT1					
+		CCDC50					
+		PYDC2					
+		LOC152217					
+		RNF168					
+		HTR3C					
+		LIPH					
+		HTR3D					
+		RPL22L1					
+		OSTalpha					
+		FBXO45					
+		MUC20					
+		SENP5					
+		LOC253573					
+		NAALADL2					
+		TCTEX1D2					
+		C3orf43					
+		SDHAP1					
+		UTS2D					
+		HTR3E					
+		C3orf70					
+		TPRG1					
+		CCDC39					
+		LOC339926					
+		LPP-AS2					
+		LRRIQ4					
+		SAMD7					
+		LOC344887					
+		RTP2					
+		OSTN					
+		ATP13A5					
+		SOX2-OT					
+		WDR53					
+		LRRC33					
+		TMEM212					
+		FLJ46066					
+		FLJ42393					
+		FLJ34208					
+		LOC401109					
+		SNORD2					
+		SNORA4					
+		LOC646168					
+		C3orf65					
+		LOC647107					
+		GMNC					
+		LOC647323					
+		SNORA81					
+		SNORD66					
+		MIR551B					
+		MIR569					
+		MIR570					
+		SDHAP2					
+		MIR944					
+		LOC100128023					
+		LOC100128164					
+		LOC100131551					
+		LOC100131635					
+		SNAR-I					
+		MIR1224					
+		MIR1248					
+		LOC100505687					
+		MFI2-AS1					
+		LOC100507391					
+		TM4SF19-TCTEX1D2					
+		MIR4789					
