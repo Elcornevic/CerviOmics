@@ -1,0 +1,21 @@
+# A tibble: 33,929 × 140
+   Hugo_Symbol Entrez_Gene_Id Center NCBI_Build Chromosome Start_Position End_Position Strand Variant_Classification
+   <chr>                <int> <chr>  <chr>      <chr>               <int>        <int> <chr>  <chr>                 
+ 1 LYSMD1              388695 WUGSC  GRCh38     chr1            151165206    151165206 +      Missense_Mutation     
+ 2 MROH9                80133 WUGSC  GRCh38     chr1            170959554    170959554 +      Missense_Mutation     
+ 3 ZNF281               23528 WUGSC  GRCh38     chr1            200408038    200408038 +      Silent                
+ 4 OR2T10              127069 WUGSC  GRCh38     chr1            248593738    248593738 +      Missense_Mutation     
+ 5 KIF1A                  547 WUGSC  GRCh38     chr2            240760768    240760768 +      Missense_Mutation     
+ 6 FBLN2                 2199 WUGSC  GRCh38     chr3             13571456     13571456 +      Silent                
+ 7 SETD2                29072 WUGSC  GRCh38     chr3             47120528     47120528 +      Missense_Mutation     
+ 8 CADPS                 8618 WUGSC  GRCh38     chr3             62533023     62533023 +      Silent                
+ 9 SLC15A2               6565 WUGSC  GRCh38     chr3            121940452    121940452 +      Silent                
+10 FAT1                  2195 WUGSC  GRCh38     chr4            186600255    186600264 +      Frame_Shift_Del       
+# ℹ 33,919 more rows
+# ℹ 131 more variables: Variant_Type <chr>, Reference_Allele <chr>, Tumor_Seq_Allele1 <chr>, Tumor_Seq_Allele2 <chr>,
+#   dbSNP_RS <chr>, dbSNP_Val_Status <lgl>, Tumor_Sample_Barcode <chr>, Matched_Norm_Sample_Barcode <chr>,
+#   Match_Norm_Seq_Allele1 <lgl>, Match_Norm_Seq_Allele2 <lgl>, Tumor_Validation_Allele1 <lgl>,
+#   Tumor_Validation_Allele2 <lgl>, Match_Norm_Validation_Allele1 <lgl>, Match_Norm_Validation_Allele2 <lgl>,
+#   Verification_Status <lgl>, Validation_Status <lgl>, Mutation_Status <chr>, Sequencing_Phase <lgl>,
+#   Sequence_Source <lgl>, Validation_Method <lgl>, Score <lgl>, BAM_File <lgl>, Sequencer <lgl>, …
+# ℹ Use `print(n = ...)` to see more rows, and `colnames()` to see all variable names
