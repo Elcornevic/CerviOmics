@@ -87,7 +87,7 @@ This master R Markdown workflow orchestrates the complete tri-omic characterizat
 ```{r step-01}
 run_pipeline_step(
   step_id         = "01_Cohort_Curation",
-  script_path     = "scripts/01_data_download_and_cohort_filtering",
+  script_path     = "scripts/01_data_download_and_cohort_filtering.R",
   checkpoint_path = "data/processed/01_cohort_data.RData"
 )
 ```
